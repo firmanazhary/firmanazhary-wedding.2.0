@@ -9,11 +9,11 @@ export interface GuestWish {
 
 export const WEDDING_DATA = {
   slug: "siddik-fathimah",
-  displayTitle: "Fathimah & Zulaqarn",
+  displayTitle: "Fatimah & Zulaqarn",
   shortDate: "03.04.2027",
   isoDateTime: "2027-04-03T08:00:00+07:00",
   bride: {
-    nickname: "Fathimah",
+    nickname: "Fatimah",
     fullName: "Fatimah Azzahri",
     parents: "Putri dari Bapak Syahri Azhar & Almh. Ibu Sundari",
     instagram: "",

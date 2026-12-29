@@ -25,34 +25,18 @@ export default function CurtainCover({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.85, delay: 0.25, ease: "easeInOut" }}
         >
-          {/* Left Curtain Panel */}
+          {/* Single seamless garden curtain backdrop (no center split seam) */}
           <motion.div
-            className="absolute inset-y-0 left-0 w-1/2 overflow-hidden border-r border-cream-200/40 shadow-2xl"
-            initial={{ x: 0 }}
-            exit={{ x: "-105%" }}
-            transition={{ duration: 1.05, ease: [0.65, 0, 0.35, 1] }}
+            className="absolute inset-0 overflow-hidden"
+            initial={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 1.08, opacity: 0 }}
+            transition={{ duration: 0.95, ease: [0.22, 1, 0.36, 1] }}
           >
             <img
               src="/images/wisteria-garden.jpg"
               alt=""
               aria-hidden="true"
-              className="h-full w-[200%] max-w-none object-cover object-left"
-            />
-            <div className="absolute inset-0 bg-black/10" />
-          </motion.div>
-
-          {/* Right Curtain Panel */}
-          <motion.div
-            className="absolute inset-y-0 right-0 w-1/2 overflow-hidden border-l border-cream-200/40 shadow-2xl"
-            initial={{ x: 0 }}
-            exit={{ x: "105%" }}
-            transition={{ duration: 1.05, ease: [0.65, 0, 0.35, 1] }}
-          >
-            <img
-              src="/images/wisteria-garden.jpg"
-              alt=""
-              aria-hidden="true"
-              className="ml-[-100%] h-full w-[200%] max-w-none object-cover object-right"
+              className="h-full w-full object-cover object-center"
             />
             <div className="absolute inset-0 bg-black/10" />
           </motion.div>
@@ -96,7 +80,7 @@ export default function CurtainCover({
               />
             </div>
 
-            <h2 className="font-script text-[2.75rem] leading-tight text-[#2F2722]">
+            <h2 className="font-script text-[2.35rem] leading-[1.15] text-[#2F2722]">
               {WEDDING_DATA.displayTitle}
             </h2>
             <p className="mt-0.5 font-serif text-xs font-semibold tracking-[0.26em] text-[#544A44]">
