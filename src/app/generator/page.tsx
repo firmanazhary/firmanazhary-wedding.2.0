@@ -36,9 +36,9 @@ export default function GeneratorPage() {
 
 Tanpa mengurangi rasa hormat, perkenankan kami mengundang Bapak/Ibu/Saudara/i *${name}* untuk menghadiri acara pernikahan kami:
 
-*${WEDDING_DATA.bride.fullName}*
-&
 *${WEDDING_DATA.groom.fullName}*
+&
+*${WEDDING_DATA.bride.fullName}*
 
 Hari/Tanggal : ${WEDDING_DATA.events.dayDate}
 Akad Nikah   : ${WEDDING_DATA.events.akad.time}

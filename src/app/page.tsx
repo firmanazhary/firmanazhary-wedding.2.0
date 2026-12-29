@@ -24,8 +24,8 @@ export async function generateMetadata({
     title,
     description: `Dengan memohon rahmat Allah SWT, kami mengundang ${
       guest || "Bapak/Ibu/Saudara/i"
-    } untuk menghadiri pernikahan ${WEDDING_DATA.bride.fullName} & ${
-      WEDDING_DATA.groom.fullName
+    } untuk menghadiri pernikahan ${WEDDING_DATA.groom.fullName} & ${
+      WEDDING_DATA.bride.fullName
     } pada ${WEDDING_DATA.events.dayDate}.`,
   };
 }

@@ -80,8 +80,9 @@ export default function CurtainCover({
               />
             </div>
 
-            <h2 className="font-script text-[2.35rem] leading-[1.15] text-[#2F2722]">
-              {WEDDING_DATA.displayTitle}
+            <h2 className="font-script text-[2.45rem] leading-[1.08] text-[#2F2722]">
+              <span className="block">{WEDDING_DATA.groom.nickname} &amp;</span>
+              <span className="block">{WEDDING_DATA.bride.nickname}</span>
             </h2>
             <p className="mt-0.5 font-serif text-xs font-semibold tracking-[0.26em] text-[#544A44]">
               {WEDDING_DATA.events.dayDate}

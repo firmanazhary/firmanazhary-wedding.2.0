@@ -183,11 +183,11 @@ export default function HeroScene({ isOpened }: HeroSceneProps) {
         </p>
 
         <h1 className="mt-3 font-script text-[3.25rem] leading-[1.02] text-[#2F2722] drop-shadow-[0_2px_10px_rgba(255,255,255,0.98)]">
-          {WEDDING_DATA.bride.nickname}
+          {WEDDING_DATA.groom.nickname}
         </h1>
         <span className="my-0.5 font-script text-3xl text-[#544A44]">&amp;</span>
         <h1 className="font-script text-[3.25rem] leading-[1.02] text-[#2F2722] drop-shadow-[0_2px_10px_rgba(255,255,255,0.98)]">
-          {WEDDING_DATA.groom.nickname}
+          {WEDDING_DATA.bride.nickname}
         </h1>
 
         <p className="mt-3 font-serif text-sm font-semibold tracking-[0.3em] text-[#473D37]">

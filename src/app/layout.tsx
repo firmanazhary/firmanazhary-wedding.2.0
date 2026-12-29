@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
   ),
   title: `The Wedding of ${WEDDING_DATA.displayTitle}`,
-  description: `Undangan Pernikahan ${WEDDING_DATA.bride.fullName} & ${WEDDING_DATA.groom.fullName} — ${WEDDING_DATA.events.dayDate}`,
+  description: `Undangan Pernikahan ${WEDDING_DATA.groom.fullName} & ${WEDDING_DATA.bride.fullName} — ${WEDDING_DATA.events.dayDate}`,
   openGraph: {
     title: `The Wedding of ${WEDDING_DATA.displayTitle}`,
     description: `Kami mengundang Anda menghadiri hari bahagia kami pada ${WEDDING_DATA.events.dayDate}.`,

@@ -100,42 +100,11 @@ export default function CoupleSection() {
         </p>
       </motion.div>
 
-      {/* Bride */}
-      <div className="relative z-10 mt-6">
-        <OvalPortrait
-          src={WEDDING_DATA.bride.image}
-          alt={WEDDING_DATA.bride.fullName}
-        />
-        <motion.div
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="-mt-2 mx-auto max-w-[300px] rounded-2xl border border-white/80 bg-cream-50/85 px-4 py-3 shadow-sm backdrop-blur-sm"
-        >
-          <h3 className="font-script text-4xl text-[#2F2722]">
-            {WEDDING_DATA.bride.fullName}
-          </h3>
-          <p className="mt-1 font-serif text-sm leading-snug text-[#4E443E]">
-            {WEDDING_DATA.bride.parents}
-          </p>
-        </motion.div>
-      </div>
-
-      {/* Ornamental "&" with fluttering butterfly */}
-      <div className="relative z-10 my-5 flex items-center justify-center gap-3">
-        <span className="h-px w-12 bg-sage-400/50" />
-        <span className="font-script text-4xl text-mauve-700">&amp;</span>
-        <span className="h-px w-12 bg-sage-400/50" />
-        <AnimatedButterfly className="right-14 top-0" color="#D89BB0" delay={0.3} />
-      </div>
-
       {/* Groom */}
-      <div className="relative z-10">
+      <div className="relative z-10 mt-6">
         <OvalPortrait
           src={WEDDING_DATA.groom.image}
           alt={WEDDING_DATA.groom.fullName}
-          delay={0.1}
         />
         <motion.div
           initial={{ opacity: 0, y: 14 }}
@@ -149,6 +118,37 @@ export default function CoupleSection() {
           </h3>
           <p className="mt-1 font-serif text-sm leading-snug text-[#4E443E]">
             {WEDDING_DATA.groom.parents}
+          </p>
+        </motion.div>
+      </div>
+
+      {/* Ornamental "&" with fluttering butterfly */}
+      <div className="relative z-10 my-5 flex items-center justify-center gap-3">
+        <span className="h-px w-12 bg-sage-400/50" />
+        <span className="font-script text-4xl text-mauve-700">&amp;</span>
+        <span className="h-px w-12 bg-sage-400/50" />
+        <AnimatedButterfly className="right-14 top-0" color="#D89BB0" delay={0.3} />
+      </div>
+
+      {/* Bride */}
+      <div className="relative z-10">
+        <OvalPortrait
+          src={WEDDING_DATA.bride.image}
+          alt={WEDDING_DATA.bride.fullName}
+          delay={0.1}
+        />
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="-mt-2 mx-auto max-w-[300px] rounded-2xl border border-white/80 bg-cream-50/85 px-4 py-3 shadow-sm backdrop-blur-sm"
+        >
+          <h3 className="font-script text-4xl text-[#2F2722]">
+            {WEDDING_DATA.bride.fullName}
+          </h3>
+          <p className="mt-1 font-serif text-sm leading-snug text-[#4E443E]">
+            {WEDDING_DATA.bride.parents}
           </p>
         </motion.div>
       </div>

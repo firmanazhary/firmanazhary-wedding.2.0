@@ -45,7 +45,7 @@ export default function EventCountdownSection() {
   const calendarUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(
     `Pernikahan ${WEDDING_DATA.displayTitle}`
   )}&dates=20270403T010000Z/20270403T080000Z&details=${encodeURIComponent(
-    `Akad Nikah & Resepsi ${WEDDING_DATA.bride.fullName} & ${WEDDING_DATA.groom.fullName}`
+    `Akad Nikah & Resepsi ${WEDDING_DATA.groom.fullName} & ${WEDDING_DATA.bride.fullName}`
   )}&location=${encodeURIComponent(
     `${WEDDING_DATA.events.venueName}, ${WEDDING_DATA.events.address}`
   )}`;

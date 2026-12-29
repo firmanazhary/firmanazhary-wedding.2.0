@@ -9,7 +9,7 @@ export interface GuestWish {
 
 export const WEDDING_DATA = {
   slug: "siddik-fathimah",
-  displayTitle: "Fatimah & Zulaqarn",
+  displayTitle: "Zulaqarn & Fatimah",
   shortDate: "03.04.2027",
   isoDateTime: "2027-04-03T08:00:00+07:00",
   bride: {
