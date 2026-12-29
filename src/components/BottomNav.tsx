@@ -5,7 +5,6 @@ import {
   CalendarHeart,
   Heart,
   Home,
-  ImageIcon,
   MessageSquareHeart,
 } from "lucide-react";
 
@@ -18,7 +17,6 @@ const NAV_ITEMS = [
   { id: "hero", label: "Depan", icon: Home },
   { id: "couple", label: "Mempelai", icon: Heart },
   { id: "event", label: "Acara", icon: CalendarHeart },
-  { id: "gallery", label: "Galeri", icon: ImageIcon },
   { id: "rsvp", label: "Ucapan", icon: MessageSquareHeart },
 ];
 

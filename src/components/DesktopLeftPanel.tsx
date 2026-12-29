@@ -74,10 +74,10 @@ export default function DesktopLeftPanel({ isOpened }: DesktopLeftPanelProps) {
 
       {/* Bottom warm veil for crisp typography readability */}
       <div
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-72"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-80"
         style={{
           background:
-            "linear-gradient(to top, rgba(61,53,48,0.52) 0%, rgba(77,67,61,0.22) 52%, transparent 100%)",
+            "linear-gradient(to top, rgba(42,34,30,0.70) 0%, rgba(56,46,40,0.38) 54%, transparent 100%)",
         }}
       />
 

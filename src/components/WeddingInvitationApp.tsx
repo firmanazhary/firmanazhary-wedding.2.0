@@ -7,7 +7,6 @@ import HeroScene from "./HeroScene";
 import QuoteSection from "./sections/QuoteSection";
 import CoupleSection from "./sections/CoupleSection";
 import EventCountdownSection from "./sections/EventCountdownSection";
-import GallerySection from "./sections/GallerySection";
 import GiftAndRsvpSection from "./sections/GiftAndRsvpSection";
 import FamilyAndClosingSection from "./sections/FamilyAndClosingSection";
 import AudioPlayer from "./AudioPlayer";
@@ -55,7 +54,6 @@ export default function WeddingInvitationApp({
           <QuoteSection />
           <CoupleSection />
           <EventCountdownSection />
-          <GallerySection />
           <GiftAndRsvpSection guestName={guestName} />
           <FamilyAndClosingSection />
         </div>

@@ -86,7 +86,7 @@ export default function HeroScene({ isOpened }: HeroSceneProps) {
         className="pointer-events-none absolute inset-0 z-[5]"
         style={{
           background:
-            "radial-gradient(ellipse 72% 42% at 50% 34%, rgba(252,248,242,0.82) 0%, rgba(252,248,242,0.34) 68%, transparent 100%)",
+            "radial-gradient(ellipse 76% 44% at 50% 35%, rgba(253,250,245,0.92) 0%, rgba(253,250,245,0.52) 66%, transparent 100%)",
         }}
       />
 
@@ -178,19 +178,19 @@ export default function HeroScene({ isOpened }: HeroSceneProps) {
         }
         transition={{ duration: 1.15, delay: 0.72, ease: EASE_OUT_EXPO }}
       >
-        <p className="font-serif text-[11px] uppercase tracking-[0.34em] text-taupe-700">
+        <p className="font-serif text-[11px] font-semibold uppercase tracking-[0.34em] text-[#473D37]">
           THE WEDDING OF
         </p>
 
-        <h1 className="mt-3 font-script text-[3.25rem] leading-[1.02] text-taupe-800 drop-shadow-[0_2px_10px_rgba(255,255,255,0.95)]">
+        <h1 className="mt-3 font-script text-[3.25rem] leading-[1.02] text-[#2F2722] drop-shadow-[0_2px_10px_rgba(255,255,255,0.98)]">
           {WEDDING_DATA.bride.nickname}
         </h1>
-        <span className="my-0.5 font-script text-3xl text-taupe-600">&amp;</span>
-        <h1 className="font-script text-[3.25rem] leading-[1.02] text-taupe-800 drop-shadow-[0_2px_10px_rgba(255,255,255,0.95)]">
+        <span className="my-0.5 font-script text-3xl text-[#544A44]">&amp;</span>
+        <h1 className="font-script text-[3.25rem] leading-[1.02] text-[#2F2722] drop-shadow-[0_2px_10px_rgba(255,255,255,0.98)]">
           {WEDDING_DATA.groom.nickname}
         </h1>
 
-        <p className="mt-3 font-serif text-sm font-medium tracking-[0.3em] text-taupe-700">
+        <p className="mt-3 font-serif text-sm font-semibold tracking-[0.3em] text-[#473D37]">
           {WEDDING_DATA.shortDate}
         </p>
 

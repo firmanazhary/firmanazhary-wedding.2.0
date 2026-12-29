@@ -3,23 +3,65 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { WEDDING_DATA } from "@/data/wedding";
+import { SectionOrnaments, WeddingDivider } from "../SectionOrnaments";
 
 export default function FamilyAndClosingSection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#f4efe7] via-[#f8f3eb] to-[#ede5da] px-5 pb-24 pt-10 text-center">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#f4efe7] via-[#f8f3eb] to-[#ede5da] px-5 pb-28 pt-12 text-center">
+      {/* Soft swan pond & wisteria glow near footer */}
+      <div
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-80 overflow-hidden opacity-30"
+        style={{
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, black 48%, black 100%)",
+          maskImage:
+            "linear-gradient(to bottom, transparent 0%, black 48%, black 100%)",
+        }}
+      >
+        <img
+          src="/images/waterfall-swans.jpg"
+          alt=""
+          aria-hidden="true"
+          className="h-full w-full object-cover object-bottom"
+        />
+      </div>
+
+      {/* Subtle architectural pillars framing lower finale */}
+      <img
+        src="/images/pillar.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 bottom-8 z-[1] h-80 opacity-30"
+      />
+      <img
+        src="/images/pillar.png"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-24 bottom-8 z-[1] h-80 -scale-x-100 opacity-30"
+      />
+
+      <SectionOrnaments
+        showTrees={true}
+        showBottomFlowers={true}
+        showBirds={true}
+        showPetals={true}
+        butterflyPos="mid-left"
+      />
+
       {/* Hormat Kami & Turut Mengundang */}
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
         transition={{ duration: 0.85 }}
-        className="mx-auto max-w-sm rounded-3xl border border-cream-300/80 bg-white/75 p-6 shadow-sm backdrop-blur-sm"
+        className="relative z-10 mx-auto max-w-sm rounded-3xl border border-cream-300/80 bg-white/90 p-6 shadow-sm backdrop-blur-sm"
       >
         <p className="font-serif text-[11px] uppercase tracking-[0.28em] text-sage-700">
           HORMAT KAMI
         </p>
+        <WeddingDivider />
 
-        <div className="mt-4 grid grid-cols-2 gap-4 text-xs">
+        <div className="mt-3 grid grid-cols-2 gap-4 text-xs">
           <div className="rounded-2xl bg-cream-50/90 p-3.5">
             <p className="font-serif font-semibold text-mauve-700">
               Keluarga Wanita
@@ -52,7 +94,7 @@ export default function FamilyAndClosingSection() {
             {WEDDING_DATA.turutMengundang.map((item) => (
               <li
                 key={item.name}
-                className="flex items-center justify-between rounded-lg bg-cream-50/70 px-3 py-1.5"
+                className="flex items-center justify-between rounded-lg bg-cream-50/80 px-3 py-1.5"
               >
                 <span>{item.name}</span>
                 <span className="font-serif text-[11px] italic text-taupe-600">
@@ -69,40 +111,44 @@ export default function FamilyAndClosingSection() {
 
       {/* Closing Section */}
       <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
+        initial={{ opacity: 0, y: 20, scale: 0.96 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 0.9 }}
-        className="relative mx-auto mt-10 max-w-sm"
+        className="relative z-10 mx-auto mt-10 max-w-sm"
       >
         <img
           src="/images/taj-mahal-isolated.png"
           alt=""
           aria-hidden="true"
-          className="mx-auto w-56 opacity-75 drop-shadow-sm"
+          className="animate-float-slow mx-auto w-56 opacity-85 drop-shadow-sm"
           style={{
             WebkitMaskImage:
-              "linear-gradient(to bottom, black 72%, transparent 100%)",
+              "linear-gradient(to bottom, black 74%, transparent 100%)",
             maskImage:
-              "linear-gradient(to bottom, black 72%, transparent 100%)",
+              "linear-gradient(to bottom, black 74%, transparent 100%)",
           }}
         />
 
-        <p className="mt-3 text-xs leading-relaxed text-taupe-700">
-          Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
-          Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada
-          kedua mempelai.
-        </p>
-        <p className="mt-3 font-serif text-sm italic text-sage-700">
-          Wassalamu&apos;alaikum Warahmatullahi Wabarakatuh
-        </p>
+        <div className="mt-3 rounded-3xl border border-white/80 bg-cream-50/90 px-5 py-6 shadow-sm backdrop-blur-sm">
+          <p className="text-xs leading-relaxed text-[#473D37]">
+            Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila
+            Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu kepada
+            kedua mempelai.
+          </p>
+          <p className="mt-3 font-serif text-sm font-semibold italic text-sage-700">
+            Wassalamu&apos;alaikum Warahmatullahi Wabarakatuh
+          </p>
 
-        <p className="mt-5 font-script text-5xl text-taupe-800">
-          {WEDDING_DATA.displayTitle}
-        </p>
-        <p className="mt-1 font-serif text-xs tracking-[0.25em] text-taupe-600">
-          {WEDDING_DATA.events.dayDate}
-        </p>
+          <WeddingDivider />
+
+          <p className="mt-2 font-script text-5xl text-[#2F2722]">
+            {WEDDING_DATA.displayTitle}
+          </p>
+          <p className="mt-1 font-serif text-xs font-semibold tracking-[0.25em] text-[#544A44]">
+            {WEDDING_DATA.events.dayDate}
+          </p>
+        </div>
       </motion.div>
     </section>
   );

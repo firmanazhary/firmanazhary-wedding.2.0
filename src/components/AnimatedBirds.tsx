@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 
 interface AnimatedBirdsProps {
   active: boolean;
-  variant?: "hero" | "desktop";
+  variant?: "hero" | "desktop" | "section";
 }
 
 function FlappingBird({
@@ -101,13 +101,49 @@ const HERO_FLOCK = [
   },
 ];
 
+const SECTION_FLOCK = [
+  {
+    id: "sec-bird-1",
+    size: 20,
+    color: "#8A7670",
+    initialX: -50,
+    initialY: 64,
+    midX: 165,
+    midY: 28,
+    endX: 430,
+    endY: 48,
+    delay: 0.4,
+    duration: 7.5,
+    flap: 0.52,
+  },
+  {
+    id: "sec-bird-2",
+    size: 16,
+    color: "#A38A95",
+    initialX: -85,
+    initialY: 84,
+    midX: 140,
+    midY: 48,
+    endX: 410,
+    endY: 66,
+    delay: 0.85,
+    duration: 8.2,
+    flap: 0.58,
+  },
+];
+
 export default function AnimatedBirds({
   active,
   variant = "hero",
 }: AnimatedBirdsProps) {
   if (!active) return null;
 
-  const birds = variant === "desktop" ? HERO_FLOCK.slice(0, 3) : HERO_FLOCK;
+  const birds =
+    variant === "desktop"
+      ? HERO_FLOCK.slice(0, 3)
+      : variant === "section"
+        ? SECTION_FLOCK
+        : HERO_FLOCK;
 
   return (
     <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
@@ -119,14 +155,15 @@ export default function AnimatedBirds({
           animate={{
             x: [b.initialX, b.midX, b.endX],
             y: [b.initialY, b.midY, b.endY],
-            opacity: [0, 0.95, 0.9, 0],
+            opacity:
+              variant === "section" ? [0, 0.72, 0.65, 0] : [0, 0.95, 0.9, 0],
             scale: [0.65, 1, 0.85],
           }}
           transition={{
             duration: b.duration,
             delay: b.delay,
             repeat: Infinity,
-            repeatDelay: variant === "desktop" ? 6 : 3.5,
+            repeatDelay: variant === "desktop" ? 6 : variant === "section" ? 4.5 : 3.5,
             ease: "easeInOut",
           }}
         >

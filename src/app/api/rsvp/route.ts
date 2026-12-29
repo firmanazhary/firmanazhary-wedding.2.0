@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import fs from "node:fs/promises";
 import path from "node:path";
-import type { GuestWish } from "@/data/wedding";
+import { WEDDING_DATA, type GuestWish } from "@/data/wedding";
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const DATA_FILE = path.join(DATA_DIR, "rsvp.json");
@@ -12,8 +12,7 @@ const DEFAULT_WISHES: GuestWish[] = [
     name: "Keluarga Besar Kisaran",
     attendance: "hadir",
     guestsCount: 4,
-    message:
-      "Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair. Semoga menjadi keluarga sakinah, mawaddah, warahmah untuk Fathimah & Siddik.",
+    message: `Barakallahu lakuma wa baraka 'alaikuma wa jama'a bainakuma fi khair. Semoga menjadi keluarga sakinah, mawaddah, warahmah untuk ${WEDDING_DATA.displayTitle}.`,
     createdAt: "2026-12-29T05:00:00.000Z",
   },
 ];
