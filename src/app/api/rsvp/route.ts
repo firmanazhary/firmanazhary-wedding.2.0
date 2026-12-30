@@ -81,9 +81,14 @@ export async function GET() {
         );
         return NextResponse.json({ wishes });
       }
-    } catch {
-      // Fallback to local JSON store
+      console.error("Supabase GET error:", res.status, await res.text());
+    } catch (err) {
+      console.error("Supabase GET exception:", err);
     }
+    return NextResponse.json(
+      { error: "Gagal memuat ucapan dari database." },
+      { status: 500 }
+    );
   }
 
   const wishes = await readLocalWishes();
@@ -144,9 +149,14 @@ export async function POST(req: Request) {
           }
           return NextResponse.json({ wish: newWish }, { status: 201 });
         }
-      } catch {
-        // Fallback to local JSON store
+        console.error("Supabase POST error:", res.status, await res.text());
+      } catch (err) {
+        console.error("Supabase POST exception:", err);
       }
+      return NextResponse.json(
+        { error: "Gagal menyimpan ucapan ke database." },
+        { status: 500 }
+      );
     }
 
     const existing = await readLocalWishes();
