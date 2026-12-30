@@ -2,12 +2,13 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { Globe, Heart, MessageCircle } from "lucide-react";
 import { WEDDING_DATA } from "@/data/wedding";
 import { SectionOrnaments, WeddingDivider } from "../SectionOrnaments";
 
 export default function FamilyAndClosingSection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#f4efe7] via-[#f8f3eb] to-[#ede5da] px-5 pb-28 pt-12 text-center">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#f4efe7] via-[#f8f3eb] to-[#ede5da] px-5 pb-32 pt-12 text-center">
       {/* Soft swan pond & wisteria glow near footer */}
       <div
         className="pointer-events-none absolute inset-x-0 bottom-0 h-80 overflow-hidden opacity-30"
@@ -150,6 +151,49 @@ export default function FamilyAndClosingSection() {
           </p>
         </div>
       </motion.div>
+
+      {/* Promotional Creator Footer */}
+      <motion.footer
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.2 }}
+        transition={{ duration: 0.75, delay: 0.1 }}
+        className="relative z-10 mx-auto mt-8 max-w-sm rounded-2xl border border-cream-300/80 bg-white/90 px-4 py-4 shadow-sm backdrop-blur-sm"
+      >
+        <p className="inline-flex items-center gap-1 text-[11px] font-medium text-[#544A44]">
+          <span>Dibuat dengan</span>
+          <Heart className="h-3 w-3 fill-mauve-500 text-mauve-500" />
+          <span>oleh</span>
+          <span className="font-semibold text-[#2F2722]">Azhary Wedding</span>
+        </p>
+        <p className="mt-1 text-[11px] text-taupe-600">
+          Mau dibuatkan undangan digital seperti ini?
+        </p>
+
+        <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
+          <a
+            href="https://firmanazhary.netlify.app"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full border border-cream-300 bg-cream-50 px-3.5 py-1.5 text-[11px] font-medium text-[#3D3530] shadow-sm transition hover:bg-cream-100"
+          >
+            <Globe className="h-3.5 w-3.5 text-sage-600" />
+            <span>firmanazhary.netlify.app</span>
+          </a>
+
+          <a
+            href={`https://wa.me/6282246431454?text=${encodeURIComponent(
+              `Halo Kak, saya tertarik ingin dibuatkan undangan digital seperti punya ${WEDDING_DATA.displayTitle}!`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-sage-600 to-mauve-700 px-3.5 py-1.5 text-[11px] font-medium text-white shadow-sm transition hover:opacity-95"
+          >
+            <MessageCircle className="h-3.5 w-3.5" />
+            <span>WhatsApp 0822-4643-1454</span>
+          </a>
+        </div>
+      </motion.footer>
     </section>
   );
 }
