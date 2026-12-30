@@ -6,9 +6,53 @@ import { ArrowLeft, Check, Copy, ExternalLink, Send } from "lucide-react";
 import { WEDDING_DATA } from "@/data/wedding";
 
 export default function GeneratorPage() {
-  const [baseUrl, setBaseUrl] = useState("https://undangan-kamu.vercel.app");
+  const [baseUrl, setBaseUrl] = useState(
+    "https://firmanazhary-wedding20.vercel.app"
+  );
   const [guestListRaw, setGuestListRaw] = useState(
-    "Bapak Ahmad & Keluarga\nIbu Rahmayani & Suami\nSahabat Kampus"
+    [
+      "Trika",
+      "Indah Nur Azura",
+      "Siska",
+      "Fajar",
+      "Asnan",
+      "Muflichan",
+      "Ilham",
+      "Tasya",
+      "Fitri",
+      "Fitria",
+      "Nada",
+      "Satya",
+      "Sasa",
+      "Putri",
+      "Aini",
+      "Tomimah",
+      "Ihsan",
+      "Aura",
+      "Aida",
+      "Sahyun",
+      "Danur",
+      "MPI",
+      "Nurul Dinda",
+      "Rehan",
+      "Farish",
+      "Fery",
+      "Dimas",
+      "Ridho",
+      "Rian",
+      "Bg. Hafiz",
+      "Iqbal",
+      "Saddam",
+      "Jalu",
+      "M. Adzka",
+      "Nonsen",
+      "Sindi",
+      "Ade Devi",
+      "Alnovita",
+      "Waja",
+      "Eron",
+      "Indra",
+    ].join("\n")
   );
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
