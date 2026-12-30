@@ -63,17 +63,5 @@ export const WEDDING_DATA = {
     { name: "Dedek / Istri", role: "Palek" },
   ],
   turutMengundangNote: "Seluruh keluarga kedua mempelai",
-  gifts: [
-    {
-      bank: "Bank Syariah Indonesia (BSI)",
-      accountNumber: "7263541175",
-      accountHolder: "Fatimah Azzahri",
-    },
-    {
-      bank: "SeaBank",
-      accountNumber: "901780212314",
-      accountHolder: "Zulaqarn Ash Shidiqi",
-    },
-  ],
-  audioSrc: "/audio/wedding-theme.wav",
+  audioSrc: "/audio/wedding-nasheed.mp3",
 };

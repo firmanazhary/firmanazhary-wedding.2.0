@@ -1,20 +1,12 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import {
-  Check,
-  Copy,
-  Gift,
-  Heart,
-  MessageCircleHeart,
-  Send,
-  Users,
-} from "lucide-react";
+import { motion } from "framer-motion";
+import { Heart, MessageCircleHeart, Send, Users } from "lucide-react";
 import { GuestWish, WEDDING_DATA } from "@/data/wedding";
 import { SectionOrnaments, WeddingDivider } from "../SectionOrnaments";
 
-interface GiftAndRsvpSectionProps {
+interface RsvpSectionProps {
   guestName: string;
 }
 
@@ -30,12 +22,7 @@ const ATTENDANCE_BADGE: Record<GuestWish["attendance"], string> = {
   tidak_hadir: "bg-rose-50 text-rose-700 border-rose-200",
 };
 
-export default function GiftAndRsvpSection({
-  guestName,
-}: GiftAndRsvpSectionProps) {
-  const [showGift, setShowGift] = useState(false);
-  const [copiedAcc, setCopiedAcc] = useState<string | null>(null);
-
+export default function RsvpSection({ guestName }: RsvpSectionProps) {
   const [wishes, setWishes] = useState<GuestWish[]>([]);
   const [name, setName] = useState(guestName || "");
   const [attendance, setAttendance] =
@@ -67,16 +54,6 @@ export default function GiftAndRsvpSection({
       active = false;
     };
   }, []);
-
-  const handleCopy = async (acc: string) => {
-    try {
-      await navigator.clipboard.writeText(acc);
-      setCopiedAcc(acc);
-      setTimeout(() => setCopiedAcc(null), 2200);
-    } catch {
-      // Ignore clipboard failures on non-HTTPS previews
-    }
-  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -128,99 +105,13 @@ export default function GiftAndRsvpSection({
         butterflyPos="top-right"
       />
 
-      {/* Wedding Gift Section */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.2 }}
-        transition={{ duration: 0.8 }}
-        className="relative z-10 mx-auto max-w-sm overflow-hidden rounded-3xl border border-cream-300/80 bg-white/90 p-6 text-center shadow-md backdrop-blur-sm"
-      >
-        <img
-          src="/images/flower-cluster.png"
-          alt=""
-          aria-hidden="true"
-          className="animate-flower-sway pointer-events-none absolute -bottom-8 -right-6 w-24 -rotate-12 opacity-15"
-        />
-        <div className="relative z-10">
-          <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-mauve-100 text-mauve-700">
-            <Gift className="h-5 w-5" />
-          </div>
-          <h3 className="mt-3 font-script text-4xl text-taupe-800">
-            Tanda Kasih
-          </h3>
-          <WeddingDivider />
-          <p className="text-xs leading-relaxed text-taupe-600">
-            Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun
-            jika memberi adalah ungkapan tanda kasih, Anda dapat mengirimkannya
-            melalui rekening berikut:
-          </p>
-
-          <button
-            type="button"
-            onClick={() => setShowGift((v) => !v)}
-            className="mt-4 inline-flex items-center gap-2 rounded-full border border-mauve-500/40 bg-mauve-100/70 px-5 py-2 text-xs font-medium text-mauve-700 transition hover:bg-mauve-100"
-          >
-            <Gift className="h-3.5 w-3.5" />
-            <span>{showGift ? "Tutup Rekening" : "Kirim Amplop Digital"}</span>
-          </button>
-
-          <AnimatePresence>
-            {showGift && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                className="overflow-hidden"
-              >
-                <div className="mt-4 space-y-3 text-left">
-                  {WEDDING_DATA.gifts.map((gift) => (
-                    <div
-                      key={gift.accountNumber}
-                      className="rounded-2xl border border-cream-300 bg-cream-50/90 p-4"
-                    >
-                      <p className="text-xs font-semibold text-sage-700">
-                        {gift.bank}
-                      </p>
-                      <p className="mt-1 font-mono text-base font-bold tracking-wider text-taupe-800">
-                        {gift.accountNumber}
-                      </p>
-                      <p className="text-xs text-taupe-600">
-                        a.n. {gift.accountHolder}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => handleCopy(gift.accountNumber)}
-                        className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-[11px] font-medium text-taupe-700 shadow-sm ring-1 ring-cream-300 transition hover:bg-cream-100"
-                      >
-                        {copiedAcc === gift.accountNumber ? (
-                          <>
-                            <Check className="h-3 w-3 text-sage-600" />
-                            <span>Tersalin!</span>
-                          </>
-                        ) : (
-                          <>
-                            <Copy className="h-3 w-3" />
-                            <span>Salin Nomor</span>
-                          </>
-                        )}
-                      </button>
-                    </div>
-                  ))}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </motion.div>
-
       {/* RSVP & Guestbook */}
       <motion.div
         initial={{ opacity: 0, y: 22 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.15 }}
-        transition={{ duration: 0.85, delay: 0.1 }}
-        className="relative z-10 mx-auto mt-10 max-w-sm rounded-3xl border border-cream-300/80 bg-white/90 p-6 shadow-md backdrop-blur-sm"
+        transition={{ duration: 0.85 }}
+        className="relative z-10 mx-auto max-w-sm rounded-3xl border border-cream-300/80 bg-white/90 p-6 shadow-md backdrop-blur-sm"
       >
         <div className="text-center">
           <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-sage-100 text-sage-700">
@@ -229,7 +120,8 @@ export default function GiftAndRsvpSection({
           <h3 className="mt-2.5 font-script text-4xl text-taupe-800">
             RSVP &amp; Ucapan
           </h3>
-          <p className="mt-1 text-xs text-taupe-600">
+          <WeddingDivider />
+          <p className="text-xs text-taupe-600">
             Konfirmasi kehadiran &amp; kirimkan doa terbaik untuk kedua mempelai.
           </p>
           <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-sage-100/80 px-3 py-1 text-[11px] font-medium text-sage-700">
